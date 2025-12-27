@@ -1,0 +1,1165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Icepack Herat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-light: #F7F3EE;
+            --cafe-cream: #F0E6D3;
+            --cafe-medium: #D4B896;
+            --cafe-dark: #8B6B4D;
+            --cafe-accent: #A87C5E;
+            --cafe-brown: #5D4037;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --white: #FFFFFF;
+            --shadow: rgba(93, 64, 55, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--cafe-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            direction: ltr;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--cafe-brown);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* نوار منو */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cafe-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            color: var(--cafe-accent);
+            font-size: 2.2rem;
+        }
+        
+        /* منو اصلی */
+        .main-nav {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-item {
+            position: relative;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 12px 18px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 124, 94, 0.2);
+        }
+        
+        .nav-link.active {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+        
+        /* دکمه منو موبایل */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--cafe-dark);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* صفحه هدر */
+        .page-header {
+            background: linear-gradient(rgba(87, 64, 55, 0.4), rgba(87, 64, 55, 0.9)), url('009cd2dd0e1d5927f4169ff030cfb400.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .breadcrumb a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .breadcrumb span {
+            color: var(--cafe-cream);
+        }
+        
+        /* تب‌های منو */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 50px 0 30px;
+            padding: 0 20px;
+        }
+        
+        .menu-tab {
+            background: var(--white);
+            border: 2px solid var(--cafe-cream);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--cafe-dark);
+        }
+        
+        .menu-tab:hover {
+            background: var(--cafe-cream);
+            transform: translateY(-3px);
+        }
+        
+        .menu-tab.active {
+            background: var(--cafe-accent);
+            color: white;
+            border-color: var(--cafe-accent);
+        }
+        
+        /* بخش اصلی محتوا */
+        main {
+            padding: 60px 0 100px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--cafe-accent);
+            border-radius: 2px;
+        }
+        
+        /* انیمیشن‌ها */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* منو آیتم‌ها */
+        .menu-category {
+            margin-bottom: 80px;
+            display: none;
+        }
+        
+        .menu-category.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .menu-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--cafe-cream);
+            color: var(--cafe-brown);
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(93, 64, 55, 0.15);
+        }
+        
+        .menu-item-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .menu-item:hover .menu-item-img img {
+            transform: scale(1.05);
+        }
+        
+        .menu-item-content {
+            flex: 1;
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item-title {
+            font-size: 1.3rem;
+            color: var(--cafe-brown);
+        }
+        
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--cafe-accent);
+            font-size: 1.3rem;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+        
+        .menu-item-price::before {
+            content: "AFN ";
+        }
+        
+        .menu-item-desc {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .menu-item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .tag.vegan {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .tag.spicy {
+            background-color: #FFEBEE;
+            color: #C62828;
+        }
+        
+        .tag.bestseller {
+            background-color: #FFF3E0;
+            color: #EF6C00;
+        }
+        
+        .tag.new {
+            background-color: #E3F2FD;
+            color: #1565C0;
+        }
+        
+        /* دکمه سفارش */
+        .order-btn {
+            display: inline-block;
+            background-color: var(--cafe-accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .order-btn:hover {
+            background-color: var(--cafe-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* بخش ویژه */
+        .special-offer {
+            background-color: var(--cafe-cream);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .special-offer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--cafe-accent), var(--cafe-dark));
+        }
+        
+        .special-offer h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--cafe-brown);
+        }
+        
+        .special-offer p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--cafe-brown);
+            color: var(--cafe-cream);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cafe-accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* طراحی واکنش‌گرا */
+        @media (max-width: 1200px) {
+            .main-nav {
+                gap: 2px;
+            }
+            
+            .nav-link {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-link {
+                padding: 12px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .nav-link i {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+            
+            .nav-link i {
+                display: inline-block;
+            }
+            
+            .page-header {
+                padding: 150px 0 80px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+            }
+            
+            .menu-item-img {
+                width: 100%;
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .menu-tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و نوار منو -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-ice-cream"></i>
+                <span>Icepack Herat</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+          <ul class="main-nav" id="mainNav">
+                <li class="nav-item"><a href="index.html" class="nav-link active"> Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link"> About</a></li>
+                <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link"> Gallery</a></li>
+                <li class="nav-item"><a href="flavors.html" class="nav-link"> Flavors</a></li>
+                <li class="nav-item"><a href="Shop.html" class="nav-link"> Shop</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link"> Blog</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"> Events</a></li>
+                <li class="nav-item"><a href="reviews.html" class="nav-link"> Reviews</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- هدر صفحه -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-on-scroll">Our Ice Cream Menu</h1>
+            <p class="animate-on-scroll">Discover our artisan ice creams crafted with passion, natural ingredients, and unique flavors from Herat.</p>
+            <div class="breadcrumb animate-on-scroll">
+                <a href="index.html">Home</a>
+                <span>&gt;</span>
+                <span>Menu</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- تب‌های منو -->
+    <div class="container">
+        <div class="menu-tabs" id="menuTabs">
+            <button class="menu-tab active" data-category="classic">Classic Flavors</button>
+            <button class="menu-tab" data-category="special">Special Creations</button>
+            <button class="menu-tab" data-category="vegan">Vegan Options</button>
+            <button class="menu-tab" data-category="sundaes">Sundaes & Desserts</button>
+            <button class="menu-tab" data-category="drinks">Cold Drinks</button>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <main class="container">
+        <!-- کلاسیک -->
+        <section class="menu-category active" id="classic">
+            <h3>Classic Ice Cream Flavors</h3>
+            <div class="menu-items">
+                <!-- آیتم ۱ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="Vitamix-vegan-ice-cream-feature.jpg" alt="Vanilla Bean">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Vanilla Bean</h4>
+                            <div class="menu-item-price">120</div>
+                        </div>
+                        <p class="menu-item-desc">Creamy vanilla ice cream made with real Madagascar vanilla beans for an authentic, rich flavor.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Classic</span>
+                            <span class="tag bestseller">Bestseller</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۲ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1516043827470-d52c543c438f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Chocolate Dream">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Chocolate Dream</h4>
+                            <div class="menu-item-price">150</div>
+                        </div>
+                        <p class="menu-item-desc">Rich, decadent chocolate ice cream with dark chocolate chunks and a fudge swirl throughout.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Chocolate</span>
+                            <span class="tag bestseller">Bestseller</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۳ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Strawberry Swirl">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Strawberry Swirl</h4>
+                            <div class="menu-item-price">140</div>
+                        </div>
+                        <p class="menu-item-desc">Sweet strawberry ice cream with real strawberry pieces and a ribbon of strawberry sauce.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Fruity</span>
+                            <span class="tag">Seasonal</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۴ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Pistachio Delight">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Pistachio Delight</h4>
+                            <div class="menu-item-price">180</div>
+                        </div>
+                        <p class="menu-item-desc">Luxurious pistachio ice cream with roasted pistachio nuts and a hint of cardamom.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Nutty</span>
+                            <span class="tag">Local Favorite</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۵ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Mint Chocolate Chip">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Mint Chocolate Chip</h4>
+                            <div class="menu-item-price">135</div>
+                        </div>
+                        <p class="menu-item-desc">Refreshing mint ice cream with dark chocolate chips for a perfect balance of flavors.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Refreshing</span>
+                            <span class="tag new">New</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۶ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Coffee Caramel">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Coffee Caramel</h4>
+                            <div class="menu-item-price">160</div>
+                        </div>
+                        <p class="menu-item-desc">Bold coffee ice cream with swirls of homemade caramel sauce and toffee pieces.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Coffee</span>
+                            <span class="tag bestseller">Bestseller</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ویژه -->
+        <section class="menu-category" id="special">
+            <h3>Special Creations</h3>
+            <div class="menu-items">
+                <!-- آیتم ۱ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Saffron Rose">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Saffron Rose</h4>
+                            <div class="menu-item-price">220</div>
+                        </div>
+                        <p class="menu-item-desc">A luxurious blend of premium saffron and delicate rose water, inspired by traditional Afghan flavors.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Premium</span>
+                            <span class="tag">Local Specialty</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۲ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Pomegranate Swirl">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Pomegranate Swirl</h4>
+                            <div class="menu-item-price">190</div>
+                        </div>
+                        <p class="menu-item-desc">Tart pomegranate ice cream with a sweet pomegranate molasses swirl and pomegranate seeds.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Fruity</span>
+                            <span class="tag">Seasonal</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۳ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1536599018109-73a2d3cbb89e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Cardamom Date">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Cardamom Date</h4>
+                            <div class="menu-item-price">200</div>
+                        </div>
+                        <p class="menu-item-desc">Warm cardamom infused ice cream with sweet date pieces and a hint of cinnamon.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Spiced</span>
+                            <span class="tag">Local Favorite</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- وگن -->
+        <section class="menu-category" id="vegan">
+            <h3>Vegan Options</h3>
+            <div class="menu-items">
+                <!-- آیتم ۱ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1517098360330-4b8a49a68e5c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Coconut Vanilla">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Coconut Vanilla</h4>
+                            <div class="menu-item-price">170</div>
+                        </div>
+                        <p class="menu-item-desc">Creamy coconut milk based ice cream with Madagascar vanilla beans, dairy-free and delicious.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag vegan">Vegan</span>
+                            <span class="tag">Dairy-Free</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۲ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Dark Chocolate Almond">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Dark Chocolate Almond</h4>
+                            <div class="menu-item-price">185</div>
+                        </div>
+                        <p class="menu-item-desc">Rich dark chocolate ice cream made with almond milk, topped with roasted almonds.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag vegan">Vegan</span>
+                            <span class="tag">Nut-Based</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ساندی و دسر -->
+        <section class="menu-category" id="sundaes">
+            <h3>Sundaes & Desserts</h3>
+            <div class="menu-items">
+                <!-- آیتم ۱ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Classic Sundae">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Classic Sundae</h4>
+                            <div class="menu-item-price">250</div>
+                        </div>
+                        <p class="menu-item-desc">Three scoops of ice cream with chocolate sauce, whipped cream, nuts, and a cherry on top.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Dessert</span>
+                            <span class="tag bestseller">Bestseller</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۲ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ice Cream Sandwich">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Ice Cream Sandwich</h4>
+                            <div class="menu-item-price">180</div>
+                        </div>
+                        <p class="menu-item-desc">Two soft chocolate cookies with a generous scoop of vanilla ice cream in the middle.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Handheld</span>
+                            <span class="tag">Perfect for Summer</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- نوشیدنی -->
+        <section class="menu-category" id="drinks">
+            <h3>Cold Drinks</h3>
+            <div class="menu-items">
+                <!-- آیتم ۱ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ice Cream Float">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Ice Cream Float</h4>
+                            <div class="menu-item-price">200</div>
+                        </div>
+                        <p class="menu-item-desc">A scoop of vanilla ice cream in your choice of cola, root beer, or orange soda.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Refreshing</span>
+                            <span class="tag">Classic</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۲ -->
+                <div class="menu-item animate-on-scroll">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Fruit Smoothie">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h4 class="menu-item-title">Fruit Smoothie</h4>
+                            <div class="menu-item-price">160</div>
+                        </div>
+                        <p class="menu-item-desc">Blended with fresh fruits, yogurt, and a scoop of ice cream for extra creaminess.</p>
+                        <div class="menu-item-tags">
+                            <span class="tag">Healthy</span>
+                            <span class="tag">Refreshing</span>
+                        </div>
+                        <button class="order-btn">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- پیشنهاد ویژه -->
+        <div class="special-offer animate-on-scroll">
+            <h3>Family Special</h3>
+            <p>Get 4 scoops of any ice cream flavor for the price of 3! Available every Tuesday and Thursday from 2-5 PM.</p>
+            <button class="order-btn" style="padding: 12px 30px; font-size: 1rem;">Order Family Special</button>
+        </div>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Icepack Herat</h3>
+                    <p>Artisan ice creams crafted with passion, using natural ingredients and unique flavors in the heart of Herat.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Social Media</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-instagram" style="margin-right: 10px;"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook" style="margin-right: 10px;"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter" style="margin-right: 10px;"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok" style="margin-right: 10px;"></i> TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Icepack Herat. All rights reserved. Prices are in Afghan Afghani (AFN).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // منوی موبایل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // آپدیت لینک فعال
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // انیمیشن اسکرول
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // اجرا هنگام اسکرول
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // اجرا هنگام لود صفحه
+        window.addEventListener('load', animateOnScroll);
+        
+        // هدر هنگام اسکرول
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // بستن منو هنگام کلیک بیرون از آن
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = mainNav.contains(event.target);
+            const isClickOnMenuBtn = mobileMenuBtn.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnMenuBtn && window.innerWidth <= 768) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // تب‌های منو
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuCategories = document.querySelectorAll('.menu-category');
+        
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const categoryId = this.getAttribute('data-category');
+                
+                // حذف کلاس active از همه تب‌ها
+                menuTabs.forEach(t => t.classList.remove('active'));
+                // اضافه کردن کلاس active به تب فعلی
+                this.classList.add('active');
+                
+                // حذف کلاس active از همه دسته‌ها
+                menuCategories.forEach(category => {
+                    category.classList.remove('active');
+                });
+                
+                // اضافه کردن کلاس active به دسته مرتبط
+                document.getElementById(categoryId).classList.add('active');
+            });
+        });
+        
+        // دکمه‌های سفارش
+        const orderButtons = document.querySelectorAll('.order-btn');
+        orderButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const itemName = this.closest('.menu-item').querySelector('.menu-item-title').textContent;
+                const itemPrice = this.closest('.menu-item').querySelector('.menu-item-price').textContent;
+                
+                // نمایش پیام موفقیت
+                alert(`Added "${itemName}" to your order! Total: ${itemPrice} AFN`);
+                
+                // انیمیشن دکمه
+                this.textContent = "Added!";
+                this.style.backgroundColor = "#4CAF50";
+                
+                setTimeout(() => {
+                    this.textContent = "Add to Order";
+                    this.style.backgroundColor = "";
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

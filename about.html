@@ -1,0 +1,888 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Icepack Herat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-light: #F7F3EE;
+            --cafe-cream: #F0E6D3;
+            --cafe-medium: #D4B896;
+            --cafe-dark: #8B6B4D;
+            --cafe-accent: #A87C5E;
+            --cafe-brown: #5D4037;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --white: #FFFFFF;
+            --shadow: rgba(93, 64, 55, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--cafe-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            direction: ltr;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--cafe-brown);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* نوار منو */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cafe-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            color: var(--cafe-accent);
+            font-size: 2.2rem;
+        }
+        
+        /* منو اصلی */
+        .main-nav {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-item {
+            position: relative;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 12px 18px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 124, 94, 0.2);
+        }
+        
+        .nav-link.active {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+        
+        /* دکمه منو موبایل */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--cafe-dark);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* صفحه هدر */
+        .page-header {
+            
+            background: linear-gradient(rgba(87, 64, 55, 0.4), rgba(87, 64, 55, 0.9)), url('009cd2dd0e1d5927f4169ff030cfb400.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .breadcrumb a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .breadcrumb span {
+            color: var(--cafe-cream);
+        }
+        
+        /* بخش اصلی محتوا */
+        main {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--cafe-accent);
+            border-radius: 2px;
+        }
+        
+        /* انیمیشن‌ها */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* دکمه */
+        .btn {
+            display: inline-block;
+            background-color: var(--cafe-accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--cafe-accent);
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--cafe-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(168, 124, 94, 0.3);
+        }
+        
+        /* بخش‌های درباره ما */
+        .about-story {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+        
+        .story-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .story-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+        
+        .story-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .story-image:hover img {
+            transform: scale(1.03);
+        }
+        
+        /* ماموریت و ارزش‌ها */
+        .mission-values {
+            background-color: var(--cafe-cream);
+            padding: 80px 0;
+            margin: 100px 0;
+        }
+        
+        .mission-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .mission-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(93, 64, 55, 0.15);
+        }
+        
+        .mission-icon {
+            font-size: 3rem;
+            color: var(--cafe-accent);
+            margin-bottom: 20px;
+        }
+        
+        /* تیم */
+        .team-section {
+            margin-bottom: 100px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(93, 64, 55, 0.15);
+        }
+        
+        .member-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-member:hover .member-img img {
+            transform: scale(1.05);
+        }
+        
+        .member-info {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        /* جدول زمان */
+        .hours-section {
+            background-color: var(--cafe-cream);
+            padding: 80px 0;
+            border-radius: 20px;
+        }
+        
+        .hours-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hours-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hours-table {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--cafe-cream);
+        }
+        
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+        
+        .day {
+            font-weight: 600;
+            color: var(--cafe-brown);
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--cafe-brown);
+            color: var(--cafe-cream);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cafe-accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* طراحی واکنش‌گرا */
+        @media (max-width: 1200px) {
+            .main-nav {
+                gap: 2px;
+            }
+            
+            .nav-link {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-link {
+                padding: 12px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .nav-link i {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+            
+            .nav-link i {
+                display: inline-block;
+            }
+            
+            .page-header {
+                padding: 150px 0 80px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و نوار منو -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-ice-cream"></i>
+                <span>Icepack Herat</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+         <ul class="main-nav" id="mainNav">
+                <li class="nav-item"><a href="index.html" class="nav-link active"> Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link"> About</a></li>
+                <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link"> Gallery</a></li>
+                <li class="nav-item"><a href="flavors.html" class="nav-link"> Flavors</a></li>
+                <li class="nav-item"><a href="Shop.html" class="nav-link"> Shop</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link"> Blog</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"> Events</a></li>
+                <li class="nav-item"><a href="reviews.html" class="nav-link"> Reviews</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- هدر صفحه -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-on-scroll">Our Story</h1>
+            <p class="animate-on-scroll">Discover the journey of Icepack Herat, from a small family recipe to Herat's favorite artisan ice cream destination.</p>
+            <div class="breadcrumb animate-on-scroll">
+                <a href="index.html">Home</a>
+                <span>&gt;</span>
+                <span>About Us</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوای اصلی -->
+    <main>
+        <!-- داستان ما -->
+        <section class="container">
+            <div class="about-story">
+                <div class="story-content animate-on-scroll">
+                    <h2 style="font-size: 2.2rem; margin-bottom: 25px;">Our Humble Beginnings</h2>
+                    <p style="margin-bottom: 20px;">
+                        Icepack Herat began in 2015 as a small family venture. Our founder, Ali Rahimi, started experimenting with ice cream recipes in his home kitchen, inspired by the rich culinary traditions of Herat and a passion for creating something truly special.
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        What started as a hobby quickly grew into a beloved local business. Ali's unique approach to ice cream making—using only natural ingredients, locally sourced dairy, and traditional techniques with a modern twist—captured the hearts of Herat's residents.
+                    </p>
+                    <p style="margin-bottom: 30px;">
+                        Today, Icepack Herat has become a destination for ice cream lovers from across Afghanistan and beyond. We remain committed to our founding principles: quality, authenticity, and innovation.
+                    </p>
+                    <a href="contact.html" class="btn">Visit Our Store</a>
+                </div>
+                
+                <div class="story-image animate-on-scroll">
+                    <img src="c:\Users\arezo\Desktop\img\ef91b8de399d76354c67816aa7c9487e.jpg" alt="Icepack Herat founders">
+                </div>
+            </div>
+        </section>
+
+        <!-- ماموریت و ارزش‌ها -->
+        <section class="mission-values">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="animate-on-scroll">Our Mission & Values</h2>
+                </div>
+                
+                <div class="mission-cards">
+                    <div class="mission-card animate-on-scroll">
+                        <div class="mission-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Natural Ingredients</h3>
+                        <p>We use only the finest natural ingredients, sourced locally whenever possible, to create pure and authentic flavors.</p>
+                    </div>
+                    
+                    <div class="mission-card animate-on-scroll">
+                        <div class="mission-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Community Focus</h3>
+                        <p>We're committed to supporting our local community through partnerships with local farmers and suppliers.</p>
+                    </div>
+                    
+                    <div class="mission-card animate-on-scroll">
+                        <div class="mission-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Creative Innovation</h3>
+                        <p>We constantly experiment with new flavors and techniques while respecting traditional ice cream making.</p>
+                    </div>
+                    
+                    <div class="mission-card animate-on-scroll">
+                        <div class="mission-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Passion & Craftsmanship</h3>
+                        <p>Every batch is made with care and attention to detail, ensuring the highest quality in every scoop.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تیم ما -->
+        <section class="team-section container">
+            <div class="section-title">
+                <h2 class="animate-on-scroll">Meet Our Team</h2>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member animate-on-scroll">
+                    <div class="member-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ali Rahimi">
+                    </div>
+                    <div class="member-info">
+                        <h3>Ali Rahimi</h3>
+                        <p style="color: var(--cafe-accent); margin-bottom: 10px;">Founder & Head Ice Cream Maker</p>
+                        <p>With over 15 years of experience, Ali creates all our signature recipes and leads our innovation team.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member animate-on-scroll">
+                    <div class="member-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Fatima Hussaini">
+                    </div>
+                    <div class="member-info">
+                        <h3>Fatima Hussaini</h3>
+                        <p style="color: var(--cafe-accent); margin-bottom: 10px;">Pastry Chef & Flavor Developer</p>
+                        <p>Fatima brings her pastry expertise to create our unique flavor combinations and dessert offerings.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member animate-on-scroll">
+                    <div class="member-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Jamal Kohistani">
+                    </div>
+                    <div class="member-info">
+                        <h3>Jamal Kohistani</h3>
+                        <p style="color: var(--cafe-accent); margin-bottom: 10px;">Operations Manager</p>
+                        <p>Jamal ensures everything runs smoothly, from ingredient sourcing to customer service excellence.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member animate-on-scroll">
+                    <div class="member-img">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Layla Yousufi">
+                    </div>
+                    <div class="member-info">
+                        <h3>Layla Yousufi</h3>
+                        <p style="color: var(--cafe-accent); margin-bottom: 10px;">Customer Experience Director</p>
+                        <p>Layla creates the welcoming atmosphere that keeps our customers coming back again and again.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ساعات کاری -->
+        <section class="container hours-section">
+            <div class="hours-container">
+                <div class="hours-content animate-on-scroll">
+                    <h2 style="font-size: 2.2rem; margin-bottom: 25px;">Visit Icepack Herat</h2>
+                    <p style="margin-bottom: 20px;">
+                        We invite you to experience our artisan ice creams at our flagship store in Herat. Our doors are open seven days a week, and our friendly staff is always ready to help you find your new favorite flavor.
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        Looking for a special treat for your event? We offer catering services for weddings, birthdays, and corporate events. Contact us to discuss custom flavor creations and delivery options.
+                    </p>
+                    <a href="contact.html" class="btn">Get Directions</a>
+                </div>
+                
+                <div class="hours-table animate-on-scroll">
+                    <h3 style="margin-bottom: 25px; text-align: center;">Opening Hours</h3>
+                    
+                    <div class="hours-row">
+                        <span class="day">Monday - Thursday</span>
+                        <span>8:00 AM - 11:00 PM</span>
+                    </div>
+                    
+                    <div class="hours-row">
+                        <span class="day">Friday</span>
+                        <span>8:00 AM - 12:00 AM</span>
+                    </div>
+                    
+                    <div class="hours-row">
+                        <span class="day">Saturday</span>
+                        <span>9:00 AM - 12:00 AM</span>
+                    </div>
+                    
+                    <div class="hours-row">
+                        <span class="day">Sunday</span>
+                        <span>9:00 AM - 10:00 PM</span>
+                    </div>
+                    
+                    <div class="hours-row" style="margin-top: 25px; padding-top: 25px; border-top: 2px solid var(--cafe-cream);">
+                        <span class="day" style="font-size: 1.1rem; color: var(--cafe-accent);">Holiday Hours</span>
+                        <span style="color: var(--cafe-accent);">Please check our website</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Icepack Herat</h3>
+                    <p>Artisan ice creams crafted with passion, using natural ingredients and unique flavors in the heart of Herat.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Social Media</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-instagram" style="margin-right: 10px;"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook" style="margin-right: 10px;"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter" style="margin-right: 10px;"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok" style="margin-right: 10px;"></i> TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Icepack Herat. All rights reserved. Prices are in Afghan Afghani (AFN).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // منوی موبایل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // آپدیت لینک فعال
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // انیمیشن اسکرول
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // اجرا هنگام اسکرول
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // اجرا هنگام لود صفحه
+        window.addEventListener('load', animateOnScroll);
+        
+        // هدر هنگام اسکرول
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // بستن منو هنگام کلیک بیرون از آن
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = mainNav.contains(event.target);
+            const isClickOnMenuBtn = mobileMenuBtn.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnMenuBtn && window.innerWidth <= 768) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+    </script>
+</body>
+</html>

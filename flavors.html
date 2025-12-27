@@ -1,0 +1,1649 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flavors - Icepack Herat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-light: #F7F3EE;
+            --cafe-cream: #F0E6D3;
+            --cafe-medium: #D4B896;
+            --cafe-dark: #8B6B4D;
+            --cafe-accent: #A87C5E;
+            --cafe-brown: #5D4037;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --white: #FFFFFF;
+            --shadow: rgba(93, 64, 55, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--cafe-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            direction: ltr;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--cafe-brown);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* نوار منو */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cafe-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            color: var(--cafe-accent);
+            font-size: 2.2rem;
+        }
+        
+        /* منو اصلی */
+        .main-nav {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-item {
+            position: relative;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 12px 18px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 124, 94, 0.2);
+        }
+        
+        .nav-link.active {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+        
+        /* دکمه منو موبایل */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--cafe-dark);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* صفحه هدر */
+        .page-header {
+            background: linear-gradient(rgba(87, 64, 55, 0.4), rgba(87, 64, 55, 0.9)), url('009cd2dd0e1d5927f4169ff030cfb400.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .breadcrumb a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .breadcrumb span {
+            color: var(--cafe-cream);
+        }
+        
+        /* فیلترهای طعم‌ها */
+        .flavor-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 50px 0 30px;
+            padding: 0 20px;
+        }
+        
+        .flavor-filter {
+            background: var(--white);
+            border: 2px solid var(--cafe-cream);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--cafe-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .flavor-filter:hover {
+            background: var(--cafe-cream);
+            transform: translateY(-3px);
+        }
+        
+        .flavor-filter.active {
+            background: var(--cafe-accent);
+            color: white;
+            border-color: var(--cafe-accent);
+        }
+        
+        /* بخش اصلی محتوا */
+        main {
+            padding: 60px 0 100px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--cafe-accent);
+            border-radius: 2px;
+        }
+        
+        /* انیمیشن‌ها */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* طعم‌ها */
+        .flavors-container {
+            margin-bottom: 80px;
+        }
+        
+        .flavors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .flavor-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .flavor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(93, 64, 55, 0.15);
+        }
+        
+        .flavor-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--cafe-accent);
+            z-index: 2;
+        }
+        
+        .flavor-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .flavor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .flavor-card:hover .flavor-img img {
+            transform: scale(1.05);
+        }
+        
+        .flavor-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.7));
+        }
+        
+        .flavor-info {
+            padding: 20px;
+        }
+        
+        .flavor-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--cafe-brown);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .flavor-price {
+            font-weight: 700;
+            color: var(--cafe-accent);
+            font-size: 1.2rem;
+        }
+        
+        .flavor-price::before {
+            content: "AFN ";
+        }
+        
+        .flavor-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .flavor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .flavor-tag {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .flavor-tag.vegan {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .flavor-tag.spicy {
+            background-color: #FFEBEE;
+            color: #C62828;
+        }
+        
+        .flavor-tag.seasonal {
+            background-color: #E3F2FD;
+            color: #1565C0;
+        }
+        
+        .flavor-tag.new {
+            background-color: #FFF3E0;
+            color: #EF6C00;
+        }
+        
+        .flavor-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .flavor-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #FF9800;
+        }
+        
+        .flavor-popularity {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--cafe-medium);
+            font-size: 0.9rem;
+        }
+        
+        /* دکمه */
+        .btn {
+            display: inline-block;
+            background-color: var(--cafe-accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--cafe-accent);
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--cafe-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(168, 124, 94, 0.3);
+        }
+        
+        /* چرخ طعم‌ها */
+        .flavor-wheel-section {
+            background-color: var(--cafe-cream);
+            border-radius: 20px;
+            padding: 80px 40px;
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flavor-wheel-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--cafe-accent), var(--cafe-dark));
+        }
+        
+        .flavor-wheel-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .flavor-wheel {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            animation: rotate 60s linear infinite;
+            animation-play-state: paused;
+        }
+        
+        .flavor-wheel:hover {
+            animation-play-state: running;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            z-index: 10;
+        }
+        
+        .wheel-center i {
+            font-size: 2.5rem;
+            color: var(--cafe-accent);
+        }
+        
+        /* بخش ترکیب طعم‌ها */
+        .flavor-mixer {
+            margin-bottom: 80px;
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+        
+        .mixer-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .mixer-title h3 {
+            font-size: 2rem;
+            color: var(--cafe-brown);
+        }
+        
+        .mixer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .mixer-select {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .mixer-select label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--cafe-brown);
+        }
+        
+        .mixer-select select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--cafe-cream);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background-color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .mixer-select select:hover {
+            border-color: var(--cafe-medium);
+        }
+        
+        .mixer-select select:focus {
+            outline: none;
+            border-color: var(--cafe-accent);
+        }
+        
+        .mixer-result {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--cafe-light);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .mixer-result h4 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--cafe-brown);
+        }
+        
+        .mixer-result p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* جدول ویژگی‌های طعم‌ها */
+        .flavor-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .flavor-table th {
+            background-color: var(--cafe-accent);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .flavor-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--cafe-cream);
+        }
+        
+        .flavor-table tr:hover {
+            background-color: var(--cafe-cream);
+        }
+        
+        .flavor-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--cafe-brown);
+            color: var(--cafe-cream);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cafe-accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* طراحی واکنش‌گرا */
+        @media (max-width: 1200px) {
+            .main-nav {
+                gap: 2px;
+            }
+            
+            .nav-link {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-link {
+                padding: 12px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .nav-link i {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .flavors-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+            
+            .nav-link i {
+                display: inline-block;
+            }
+            
+            .page-header {
+                padding: 150px 0 80px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .flavor-wheel-section {
+                padding: 60px 20px;
+            }
+            
+            .flavor-mixer {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .flavor-filter {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .flavors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mixer-select {
+                min-width: 100%;
+            }
+            
+            .flavor-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و نوار منو -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-ice-cream"></i>
+                <span>Icepack Herat</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+          <ul class="main-nav" id="mainNav">
+                <li class="nav-item"><a href="index.html" class="nav-link active"> Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link"> About</a></li>
+                <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link"> Gallery</a></li>
+                <li class="nav-item"><a href="flavors.html" class="nav-link"> Flavors</a></li>
+                <li class="nav-item"><a href="Shop.html" class="nav-link"> Shop</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link"> Blog</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"> Events</a></li>
+                <li class="nav-item"><a href="reviews.html" class="nav-link"> Reviews</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- هدر صفحه -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-on-scroll">Our Flavors</h1>
+            <p class="animate-on-scroll">Discover over 50 unique ice cream flavors, from classic favorites to innovative creations inspired by Herat's rich culinary heritage.</p>
+            <div class="breadcrumb animate-on-scroll">
+                <a href="index.html">Home</a>
+                <span>&gt;</span>
+                <span>Flavors</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- فیلترهای طعم‌ها -->
+    <div class="container">
+        <div class="flavor-filters" id="flavorFilters">
+            <button class="flavor-filter active" data-filter="all">
+                <i class="fas fa-ice-cream"></i> All Flavors
+            </button>
+            <button class="flavor-filter" data-filter="classic">
+                <i class="fas fa-crown"></i> Classic
+            </button>
+            <button class="flavor-filter" data-filter="special">
+                <i class="fas fa-star"></i> Special
+            </button>
+            <button class="flavor-filter" data-filter="seasonal">
+                <i class="fas fa-leaf"></i> Seasonal
+            </button>
+            <button class="flavor-filter" data-filter="vegan">
+                <i class="fas fa-seedling"></i> Vegan
+            </button>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <main class="container">
+        <!-- طعم‌ها -->
+        <section class="flavors-container">
+            <div class="flavors-grid" id="flavorsGrid">
+                <!-- طعم ۱ -->
+                <div class="flavor-card animate-on-scroll" data-category="classic">
+                    <div class="flavor-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="strawberry-ice-cream-recipe-16.jpg" alt="Vanilla Bean">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Vanilla Bean</h4>
+                            <span class="flavor-price">120</span>
+                        </div>
+                        <p class="flavor-desc">Creamy vanilla ice cream made with real Madagascar vanilla beans for an authentic, rich flavor.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag">Classic</span>
+                            <span class="flavor-tag">Creamy</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-fire"></i>
+                                <span>#1 Seller</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- طعم ۲ -->
+                <div class="flavor-card animate-on-scroll" data-category="classic">
+                    <div class="flavor-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="29b5988314abc1f743a102f3456ee730.jpg" alt="Chocolate Dream">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Chocolate Dream</h4>
+                            <span class="flavor-price">150</span>
+                        </div>
+                        <p class="flavor-desc">Rich, decadent chocolate ice cream with dark chocolate chunks and a fudge swirl throughout.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag">Chocolate</span>
+                            <span class="flavor-tag">Rich</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-fire"></i>
+                                <span>#2 Seller</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- طعم ۳ -->
+                <div class="flavor-card animate-on-scroll" data-category="classic">
+                    <div class="flavor-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Strawberry Swirl">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Strawberry Swirl</h4>
+                            <span class="flavor-price">140</span>
+                        </div>
+                        <p class="flavor-desc">Sweet strawberry ice cream with real strawberry pieces and a ribbon of strawberry sauce.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag">Fruity</span>
+                            <span class="flavor-tag">Refreshing</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-fire"></i>
+                                <span>#5 Seller</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- طعم ۴ -->
+                <div class="flavor-card animate-on-scroll" data-category="special">
+                    <div class="flavor-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Saffron Rose">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Saffron Rose</h4>
+                            <span class="flavor-price">220</span>
+                        </div>
+                        <p class="flavor-desc">A luxurious blend of premium saffron and delicate rose water, inspired by traditional Afghan flavors.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag">Premium</span>
+                            <span class="flavor-tag">Local Specialty</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-gem"></i>
+                                <span>Premium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- طعم ۵ -->
+                <div class="flavor-card animate-on-scroll" data-category="special">
+                    <div class="flavor-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="ef91b8de399d76354c67816aa7c9487e.jpg" alt="Cardamom Date">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Cardamom Date</h4>
+                            <span class="flavor-price">200</span>
+                        </div>
+                        <p class="flavor-desc">Warm cardamom infused ice cream with sweet date pieces and a hint of cinnamon.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag spiced">Spiced</span>
+                            <span class="flavor-tag">Local Favorite</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-heart"></i>
+                                <span>Local Favorite</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- طعم ۶ -->
+                <div class="flavor-card animate-on-scroll" data-category="seasonal">
+                    <div class="flavor-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Pomegranate Swirl">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Pomegranate Swirl</h4>
+                            <span class="flavor-price">190</span>
+                        </div>
+                        <p class="flavor-desc">Tart pomegranate ice cream with a sweet pomegranate molasses swirl and pomegranate seeds.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag seasonal">Seasonal</span>
+                            <span class="flavor-tag">Fruity</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-clock"></i>
+                                <span>Limited Time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                  
+                <!-- طعم ۳ -->
+                <div class="flavor-card animate-on-scroll" data-category="classic">
+                    <div class="flavor-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Strawberry Swirl">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Strawberry Swirl</h4>
+                            <span class="flavor-price">140</span>
+                        </div>
+                        <p class="flavor-desc">Sweet strawberry ice cream with real strawberry pieces and a ribbon of strawberry sauce.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag">Fruity</span>
+                            <span class="flavor-tag">Refreshing</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-fire"></i>
+                                <span>#5 Seller</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- طعم ۷ -->
+                <div class="flavor-card animate-on-scroll" data-category="vegan">
+                    <div class="flavor-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="Ice-Cream-Cookie-Dessert_EXPS_FT24_33498_EC_070924_9.jpg" alt="Coconut Vanilla">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Coconut Vanilla</h4>
+                            <span class="flavor-price">170</span>
+                        </div>
+                        <p class="flavor-desc">Creamy coconut milk based ice cream with Madagascar vanilla beans, dairy-free and delicious.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag vegan">Vegan</span>
+                            <span class="flavor-tag">Dairy-Free</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-leaf"></i>
+                                <span>Plant-Based</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- طعم ۸ -->
+                <div class="flavor-card animate-on-scroll" data-category="special">
+                    <div class="flavor-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="flavor-img">
+                        <img src="Vitamix-vegan-ice-cream-feature.jpg" alt="Dark Chocolate Almond">
+                        <div class="flavor-overlay"></div>
+                    </div>
+                    <div class="flavor-info">
+                        <div class="flavor-title">
+                            <h4>Dark Chocolate Almond</h4>
+                            <span class="flavor-price">185</span>
+                        </div>
+                        <p class="flavor-desc">Rich dark chocolate ice cream made with almond milk, topped with roasted almonds.</p>
+                        
+                        <div class="flavor-tags">
+                            <span class="flavor-tag">Nutty</span>
+                            <span class="flavor-tag vegan">Vegan</span>
+                        </div>
+                        
+                        <div class="flavor-stats">
+                            <div class="flavor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                            <div class="flavor-popularity">
+                                <i class="fas fa-fire"></i>
+                                <span>#3 Seller</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+          
+            
+        </section>
+
+
+        <!-- چرخ طعم‌ها -->
+        <section class="flavor-wheel-section animate-on-scroll">
+            <h2 style="font-size: 2.2rem; margin-bottom: 20px;">Explore Our Flavor Wheel</h2>
+            <p style="max-width: 700px; margin: 0 auto 40px; color: var(--text-secondary);">
+                Hover over the wheel to see it spin! Each segment represents a different flavor category in our collection.
+            </p>
+            
+            <div class="flavor-wheel-container">
+                <img src="https://cdn.pixabay.com/photo/2017/08/30/17/25/ice-cream-2697954_1280.png" alt="Flavor Wheel" class="flavor-wheel">
+                <div class="wheel-center">
+                    <i class="fas fa-ice-cream"></i>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <a href="menu.html" class="btn">
+                    <i class="fas fa-utensils"></i> View Full Menu
+                </a>
+            </div>
+        </section>
+
+        <!-- ترکیب طعم‌ها -->
+        <section class="flavor-mixer animate-on-scroll">
+            <div class="mixer-title">
+                <h3>Create Your Custom Flavor</h3>
+                <p style="max-width: 700px; margin: 20px auto 0; color: var(--text-secondary);">
+                    Mix and match different bases, flavors, and toppings to create your perfect ice cream combination.
+                </p>
+            </div>
+            
+            <div class="mixer-controls">
+                <div class="mixer-select">
+                    <label for="base">Base Flavor</label>
+                    <select id="base">
+                        <option value="vanilla">Vanilla Bean</option>
+                        <option value="chocolate">Chocolate Dream</option>
+                        <option value="strawberry">Strawberry Swirl</option>
+                        <option value="coconut">Coconut Vanilla (Vegan)</option>
+                    </select>
+                </div>
+                
+                <div class="mixer-select">
+                    <label for="mixin">Mix-in</label>
+                    <select id="mixin">
+                        <option value="none">None</option>
+                        <option value="chocolate-chips">Chocolate Chips</option>
+                        <option value="brownie-bits">Brownie Bits</option>
+                        <option value="cookie-dough">Cookie Dough</option>
+                        <option value="nuts">Roasted Nuts</option>
+                    </select>
+                </div>
+                
+                <div class="mixer-select">
+                    <label for="topping">Topping</label>
+                    <select id="topping">
+                        <option value="none">None</option>
+                        <option value="hot-fudge">Hot Fudge</option>
+                        <option value="caramel">Caramel Sauce</option>
+                        <option value="strawberry">Strawberry Sauce</option>
+                        <option value="whipped-cream">Whipped Cream</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mixer-result" id="mixerResult">
+                <h4 id="resultTitle">Vanilla Bean with Chocolate Chips and Hot Fudge</h4>
+                <p id="resultDesc">A classic vanilla base with chocolate chips mixed in, topped with rich hot fudge sauce.</p>
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <span style="background-color: var(--cafe-cream); padding: 8px 15px; border-radius: 20px;">Base: Vanilla</span>
+                    <span style="background-color: var(--cafe-cream); padding: 8px 15px; border-radius: 20px;">Mix-in: Chocolate Chips</span>
+                    <span style="background-color: var(--cafe-cream); padding: 8px 15px; border-radius: 20px;">Topping: Hot Fudge</span>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button class="btn" id="saveFlavorBtn">
+                        <i class="fas fa-save"></i> Save This Flavor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- جدول ویژگی‌های طعم‌ها -->
+        <section class="animate-on-scroll">
+            <div class="section-title">
+                <h2>Flavor Characteristics</h2>
+            </div>
+            
+            <table class="flavor-table">
+                <thead>
+                    <tr>
+                        <th>Flavor</th>
+                        <th>Intensity</th>
+                        <th>Creaminess</th>
+                        <th>Sweetness</th>
+                        <th>Best Paired With</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Vanilla Bean</strong></td>
+                        <td>Mild</td>
+                        <td>High</td>
+                        <td>Medium</td>
+                        <td>Fruit, Chocolate Sauce</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chocolate Dream</strong></td>
+                        <td>Rich</td>
+                        <td>High</td>
+                        <td>Medium-High</td>
+                        <td>Caramel, Nuts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Strawberry Swirl</strong></td>
+                        <td>Medium</td>
+                        <td>Medium</td>
+                        <td>Medium</td>
+                        <td>Whipped Cream, Fresh Berries</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Saffron Rose</strong></td>
+                        <td>Delicate</td>
+                        <td>Medium-High</td>
+                        <td>Low-Medium</td>
+                        <td>Pistachios, Honey</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coconut Vanilla</strong></td>
+                        <td>Mild</td>
+                        <td>High</td>
+                        <td>Medium</td>
+                        <td>Mango, Pineapple</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Icepack Herat</h3>
+                    <p>Artisan ice creams crafted with passion, using natural ingredients and unique flavors in the heart of Herat.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Flavor Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Classic Flavors</a></li>
+                        <li><a href="#">Special Creations</a></li>
+                        <li><a href="#">Seasonal Flavors</a></li>
+                        <li><a href="#">Vegan Options</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Social Media</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-instagram" style="margin-right: 10px;"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook" style="margin-right: 10px;"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok" style="margin-right: 10px;"></i> TikTok</a></li>
+                        <li><a href="#"><i class="fab fa-youtube" style="margin-right: 10px;"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Icepack Herat. All rights reserved. Prices are in Afghan Afghani (AFN).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // منوی موبایل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // آپدیت لینک فعال
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // انیمیشن اسکرول
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // اجرا هنگام اسکرول
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // اجرا هنگام لود صفحه
+        window.addEventListener('load', animateOnScroll);
+        
+        // هدر هنگام اسکرول
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // بستن منو هنگام کلیک بیرون از آن
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = mainNav.contains(event.target);
+            const isClickOnMenuBtn = mobileMenuBtn.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnMenuBtn && window.innerWidth <= 768) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // فیلترهای طعم‌ها
+        const flavorFilters = document.querySelectorAll('.flavor-filter');
+        const flavorCards = document.querySelectorAll('.flavor-card');
+        
+        flavorFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                const filterValue = this.getAttribute('data-filter');
+                
+                // حذف کلاس active از همه فیلترها
+                flavorFilters.forEach(f => f.classList.remove('active'));
+                // اضافه کردن کلاس active به فیلتر فعلی
+                this.classList.add('active');
+                
+                // نمایش طعم‌های مرتبط
+                flavorCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // ترکیب‌کننده طعم‌ها
+        const baseSelect = document.getElementById('base');
+        const mixinSelect = document.getElementById('mixin');
+        const toppingSelect = document.getElementById('topping');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultDesc = document.getElementById('resultDesc');
+        const saveFlavorBtn = document.getElementById('saveFlavorBtn');
+        
+        // داده‌های ترکیب‌کننده
+        const flavorData = {
+            bases: {
+                vanilla: {
+                    name: "Vanilla Bean",
+                    desc: "A classic vanilla base"
+                },
+                chocolate: {
+                    name: "Chocolate Dream",
+                    desc: "A rich chocolate base"
+                },
+                strawberry: {
+                    name: "Strawberry Swirl",
+                    desc: "A fruity strawberry base"
+                },
+                coconut: {
+                    name: "Coconut Vanilla",
+                    desc: "A creamy coconut base (vegan)"
+                }
+            },
+            mixins: {
+                none: {
+                    name: "No Mix-in",
+                    desc: "no mix-in"
+                },
+                "chocolate-chips": {
+                    name: "Chocolate Chips",
+                    desc: "chocolate chips mixed in"
+                },
+                "brownie-bits": {
+                    name: "Brownie Bits",
+                    desc: "brownie bits mixed in"
+                },
+                "cookie-dough": {
+                    name: "Cookie Dough",
+                    desc: "cookie dough pieces mixed in"
+                },
+                nuts: {
+                    name: "Roasted Nuts",
+                    desc: "roasted nuts mixed in"
+                }
+            },
+            toppings: {
+                none: {
+                    name: "No Topping",
+                    desc: "no topping"
+                },
+                "hot-fudge": {
+                    name: "Hot Fudge",
+                    desc: "rich hot fudge sauce"
+                },
+                caramel: {
+                    name: "Caramel Sauce",
+                    desc: "sweet caramel sauce"
+                },
+                strawberry: {
+                    name: "Strawberry Sauce",
+                    desc: "fresh strawberry sauce"
+                },
+                "whipped-cream": {
+                    name: "Whipped Cream",
+                    desc: "light whipped cream"
+                }
+            }
+        };
+        
+        // تابع آپدیت نتیجه ترکیب
+        function updateFlavorMix() {
+            const base = baseSelect.value;
+            const mixin = mixinSelect.value;
+            const topping = toppingSelect.value;
+            
+            const baseData = flavorData.bases[base];
+            const mixinData = flavorData.mixins[mixin];
+            const toppingData = flavorData.toppings[topping];
+            
+            // آپدیت عنوان
+            let title = baseData.name;
+            if (mixin !== 'none') {
+                title += ` with ${mixinData.name}`;
+            }
+            if (topping !== 'none') {
+                title += ` and ${toppingData.name}`;
+            }
+            resultTitle.textContent = title;
+            
+            // آپدیت توضیحات
+            let desc = `${baseData.desc}`;
+            if (mixin !== 'none') {
+                desc += ` with ${mixinData.desc}`;
+            }
+            if (topping !== 'none') {
+                desc += `, topped with ${toppingData.desc}`;
+            }
+            desc += ".";
+            resultDesc.textContent = desc;
+            
+            // آپدیت تگ‌ها
+            const tagsContainer = resultTitle.nextElementSibling.nextElementSibling;
+            tagsContainer.innerHTML = `
+                <span style="background-color: var(--cafe-cream); padding: 8px 15px; border-radius: 20px;">Base: ${baseData.name}</span>
+                <span style="background-color: var(--cafe-cream); padding: 8px 15px; border-radius: 20px;">Mix-in: ${mixinData.name}</span>
+                <span style="background-color: var(--cafe-cream); padding: 8px 15px; border-radius: 20px;">Topping: ${toppingData.name}</span>
+            `;
+        }
+        
+        // افزودن event listeners برای selectها
+        baseSelect.addEventListener('change', updateFlavorMix);
+        mixinSelect.addEventListener('change', updateFlavorMix);
+        toppingSelect.addEventListener('change', updateFlavorMix);
+        
+        // دکمه ذخیره طعم
+        saveFlavorBtn.addEventListener('click', function() {
+            const flavorName = prompt("Give your custom flavor a name:", "My Custom Creation");
+            
+            if (flavorName) {
+                alert(`Your custom flavor "${flavorName}" has been saved! You can ask for it on your next visit to Icepack Herat.`);
+                
+                // انیمیشن دکمه
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Saved!';
+                this.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.backgroundColor = '';
+                }, 2000);
+            }
+        });
+        
+        // مقداردهی اولیه ترکیب‌کننده
+        updateFlavorMix();
+    </script>
+</body>
+</html>

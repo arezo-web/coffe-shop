@@ -1,0 +1,1250 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Icepack Herat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-light: #F7F3EE;
+            --cafe-cream: #F0E6D3;
+            --cafe-medium: #D4B896;
+            --cafe-dark: #8B6B4D;
+            --cafe-accent: #A87C5E;
+            --cafe-brown: #5D4037;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --white: #FFFFFF;
+            --shadow: rgba(93, 64, 55, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--cafe-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--cafe-brown);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* نوار منو */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cafe-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            color: var(--cafe-accent);
+            font-size: 2.2rem;
+        }
+        
+        /* منو اصلی */
+        .main-nav {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-item {
+            position: relative;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 12px 18px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 124, 94, 0.2);
+        }
+        
+        .nav-link.active {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+        
+        /* دکمه منو موبایل */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--cafe-dark);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* صفحه هدر */
+        .page-header {
+           background: linear-gradient(rgba(87, 64, 55, 0.4), rgba(87, 64, 55, 0.9)), url('009cd2dd0e1d5927f4169ff030cfb400.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .breadcrumb a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .breadcrumb span {
+            color: var(--cafe-cream);
+        }
+        
+        /* بخش اصلی محتوا */
+        main {
+            padding: 60px 0 100px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--cafe-accent);
+            border-radius: 2px;
+        }
+        
+        /* انیمیشن‌ها */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* بخش تماس */
+        .contact-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        
+        .contact-info {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px var(--shadow);
+            height: fit-content;
+        }
+        
+        .contact-form-container {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--cafe-cream);
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .info-icon {
+            background-color: var(--cafe-cream);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .info-icon i {
+            color: var(--cafe-accent);
+            font-size: 1.5rem;
+        }
+        
+        .info-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .info-content p {
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        /* نقشه */
+        .map-section {
+            margin-bottom: 80px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+        
+        .map-container {
+            height: 400px;
+            background-color: var(--cafe-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--cafe-medium);
+            margin-bottom: 20px;
+        }
+        
+        .map-placeholder h3 {
+            margin-bottom: 15px;
+            color: var(--cafe-dark);
+        }
+        
+        /* ساعات کار */
+        .hours-section {
+            background-color: var(--cafe-cream);
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 80px;
+        }
+        
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .hours-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .hours-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(93, 64, 55, 0.15);
+        }
+        
+        .hours-card i {
+            font-size: 2.5rem;
+            color: var(--cafe-accent);
+            margin-bottom: 20px;
+        }
+        
+        .hours-card h3 {
+            margin-bottom: 20px;
+            color: var(--cafe-dark);
+        }
+        
+        .hours-list {
+            list-style: none;
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--cafe-cream);
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-list .day {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .hours-list .time {
+            color: var(--cafe-accent);
+            font-weight: 600;
+        }
+        
+        /* فرم */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--cafe-brown);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--cafe-cream);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--cafe-accent);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* دکمه */
+        .btn {
+            display: inline-block;
+            background-color: var(--cafe-accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--cafe-accent);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--cafe-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(168, 124, 94, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--cafe-accent);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        /* FAQ */
+        .faq-section {
+            margin-bottom: 80px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: var(--white);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        .faq-question {
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background-color: var(--cafe-cream);
+        }
+        
+        .faq-question h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--cafe-dark);
+        }
+        
+        .faq-question i {
+            color: var(--cafe-accent);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+        
+        .faq-answer p {
+            padding-bottom: 25px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--cafe-brown);
+            color: var(--cafe-cream);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cafe-accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* طراحی واکنش‌گرا */
+        @media (max-width: 1200px) {
+            .main-nav {
+                gap: 2px;
+            }
+            
+            .nav-link {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-link {
+                padding: 12px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .nav-link i {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .hours-section {
+                padding: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+            
+            .nav-link i {
+                display: inline-block;
+            }
+            
+            .page-header {
+                padding: 150px 0 80px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-info, .contact-form-container {
+                padding: 30px;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .info-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .hours-section {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-row .form-group {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hours-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و نوار منو -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-ice-cream"></i>
+                <span>Icepack Herat</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+           <ul class="main-nav" id="mainNav">
+                <li class="nav-item"><a href="index.html" class="nav-link active"> Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link"> About</a></li>
+                <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link"> Gallery</a></li>
+                <li class="nav-item"><a href="flavors.html" class="nav-link"> Flavors</a></li>
+                <li class="nav-item"><a href="Shop.html" class="nav-link"> Shop</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link"> Blog</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"> Events</a></li>
+                <li class="nav-item"><a href="reviews.html" class="nav-link"> Reviews</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- هدر صفحه -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-on-scroll">Contact Us</h1>
+            <p class="animate-on-scroll">Get in touch with Icepack Herat. We're here to answer your questions and hear your feedback.</p>
+            <div class="breadcrumb animate-on-scroll">
+                <a href="index.html">Home</a>
+                <span>&gt;</span>
+                <span>Contact</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوای اصلی -->
+    <main class="container">
+        <!-- بخش تماس -->
+        <section class="contact-section animate-on-scroll">
+            <div class="contact-info">
+                <div class="section-title" style="text-align: left; margin-bottom: 40px;">
+                    <h2 style="font-size: 2rem;">Get In Touch</h2>
+                </div>
+                
+                <!-- اطلاعات تماس -->
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Our Location</h3>
+                        <p>Icepack Herat</p>
+                        <p>Herat City Center</p>
+                        <p>Herat, Afghanistan</p>
+                        <p style="margin-top: 10px; color: var(--cafe-accent); font-weight: 600;">
+                            <i class="fas fa-car"></i> Free parking available
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Phone Numbers</h3>
+                        <p><strong>General Inquiries:</strong> +93 123 456 789</p>
+                        <p><strong>Catering & Events:</strong> +93 123 456 790</p>
+                        <p><strong>Customer Service:</strong> +93 123 456 791</p>
+                        <p style="margin-top: 10px; color: var(--cafe-accent); font-weight: 600;">
+                            <i class="fas fa-clock"></i> Call us 8AM-10PM daily
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Email Addresses</h3>
+                        <p><strong>General:</strong> info@icepackherat.com</p>
+                        <p><strong>Events:</strong> events@icepackherat.com</p>
+                        <p><strong>Support:</strong> support@icepackherat.com</p>
+                        <p><strong>Partnerships:</strong> partners@icepackherat.com</p>
+                        <p style="margin-top: 10px; color: var(--cafe-accent); font-weight: 600;">
+                            <i class="fas fa-reply"></i> We respond within 24 hours
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Follow Us</h3>
+                        <div style="display: flex; gap: 15px; margin-top: 10px;">
+                            <a href="#" style="color: var(--cafe-accent); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" style="color: var(--cafe-accent); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                            <a href="#" style="color: var(--cafe-accent); font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                            <a href="#" style="color: var(--cafe-accent); font-size: 1.5rem;"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                        <p style="margin-top: 10px; color: var(--text-secondary);">
+                            Follow us for daily updates, new flavors, and special offers!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- فرم تماس -->
+            <div class="contact-form-container">
+                <div class="section-title" style="text-align: left; margin-bottom: 40px;">
+                    <h2 style="font-size: 2rem;">Send Message</h2>
+                </div>
+                
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" placeholder="Your first name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" placeholder="Your last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="your.email@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+93 123 456 789">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" required>
+                            <option value="" disabled selected>Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="catering">Catering & Events</option>
+                            <option value="feedback">Feedback & Suggestions</option>
+                            <option value="partnership">Business Partnership</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="newsletter" checked>
+                            <span style="margin-left: 8px;">Subscribe to our newsletter for updates and promotions</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="btn" id="submitBtn" style="width: 100%; padding: 15px;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <!-- نقشه -->
+        <section class="map-section animate-on-scroll">
+            <div class="section-title">
+                <h2>Find Us</h2>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Icepack Herat Location</h3>
+                    <p>Herat City Center, Herat, Afghanistan</p>
+                    <p style="margin-top: 20px;">
+                        <button class="btn" id="getDirectionsBtn">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ساعات کار -->
+        <section class="hours-section animate-on-scroll">
+            <div class="section-title">
+                <h2>Opening Hours</h2>
+            </div>
+            
+            <div class="hours-grid">
+                <div class="hours-card">
+                    <i class="fas fa-store"></i>
+                    <h3>Shop Hours</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Monday - Thursday</span><span class="time">8AM - 11PM</span></li>
+                        <li><span class="day">Friday</span><span class="time">8AM - 12AM</span></li>
+                        <li><span class="day">Saturday</span><span class="time">9AM - 12AM</span></li>
+                        <li><span class="day">Sunday</span><span class="time">9AM - 11PM</span></li>
+                    </ul>
+                </div>
+                
+                <div class="hours-card">
+                    <i class="fas fa-phone-volume"></i>
+                    <h3>Phone Support</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Monday - Friday</span><span class="time">8AM - 10PM</span></li>
+                        <li><span class="day">Saturday</span><span class="time">9AM - 8PM</span></li>
+                        <li><span class="day">Sunday</span><span class="time">10AM - 6PM</span></li>
+                        <li><span class="day">Emergency</span><span class="time" style="color: var(--cafe-dark);">24/7 Catering</span></li>
+                    </ul>
+                </div>
+                
+                <div class="hours-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Event Bookings</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Monday - Friday</span><span class="time">9AM - 6PM</span></li>
+                        <li><span class="day">Saturday</span><span class="time">10AM - 4PM</span></li>
+                        <li><span class="day">Sunday</span><span class="time">By Appointment</span></li>
+                        <li><span class="day">Holidays</span><span class="time" style="color: var(--cafe-dark);">Special Hours</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                    <i class="fas fa-info-circle" style="color: var(--cafe-accent);"></i>
+                    <strong>Note:</strong> Hours may vary on public holidays. Please call ahead to confirm during holiday seasons.
+                </p>
+            </div>
+        </section>
+        
+        <!-- FAQ -->
+        <section class="faq-section animate-on-scroll">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-container">
+                <!-- سوال ۱ -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you offer catering for events?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer full-service catering for all types of events including weddings, birthdays, corporate events, and more. Our catering packages include a variety of ice cream flavors, toppings, and serving staff. Contact our events team at events@icepackherat.com for custom quotes.</p>
+                    </div>
+                </div>
+                
+                <!-- سوال ۲ -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is there parking available at your location?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we have free dedicated parking for our customers. Our parking lot can accommodate up to 30 vehicles. For large events or groups, we recommend calling ahead so we can reserve parking spots for you.</p>
+                    </div>
+                </div>
+                
+                <!-- سوال ۳ -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you have vegan or dairy-free options?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! We offer a selection of vegan ice creams made with coconut milk, almond milk, and cashew milk bases. We also have fruit sorbets that are naturally dairy-free. Please inform our staff about any dietary restrictions so we can guide you to suitable options.</p>
+                    </div>
+                </div>
+                
+                <!-- سوال ۴ -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I book your venue for private parties?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, our venue is available for private bookings after regular business hours. We can accommodate groups of up to 100 people. Our private event packages include exclusive use of the space, customized ice cream menus, and optional entertainment. Contact our events team for availability and pricing.</p>
+                    </div>
+                </div>
+                
+                <!-- سوال ۵ -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How can I provide feedback or file a complaint?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We value your feedback! You can submit feedback through our contact form on this page, email us at support@icepackherat.com, or speak directly with our manager on duty. We respond to all feedback within 24 hours and use your input to improve our services.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Icepack Herat</h3>
+                    <p>Artisan ice creams crafted with passion, using natural ingredients and unique flavors in the heart of Herat.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="events.html">Upcoming Events</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="reviews.html">Customer Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Herat City Center, Herat</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +93 123 456 789</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@icepackherat.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Open Daily: 8AM-12AM</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Stay Connected</h3>
+                    <p>Subscribe to our newsletter for the latest flavors and special offers.</p>
+                    <div style="margin-top: 15px;">
+                        <input type="email" placeholder="Your email" style="padding: 10px; border-radius: 5px; border: 1px solid var(--cafe-medium); width: 100%; margin-bottom: 10px;">
+                        <button class="btn" style="padding: 10px 20px; width: 100%;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Icepack Herat. All rights reserved. | <a href="#" style="color: var(--cafe-cream); text-decoration: underline;">Privacy Policy</a> | <a href="#" style="color: var(--cafe-cream); text-decoration: underline;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // منوی موبایل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // آپدیت لینک فعال
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // انیمیشن اسکرول
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // اجرا هنگام اسکرول
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // اجرا هنگام لود صفحه
+        window.addEventListener('load', animateOnScroll);
+        
+        // هدر هنگام اسکرول
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // بستن منو هنگام کلیک بیرون از آن
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = mainNav.contains(event.target);
+            const isClickOnMenuBtn = mobileMenuBtn.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnMenuBtn && window.innerWidth <= 768) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // فرم تماس
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (!firstName || !lastName || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            const subjectText = document.getElementById('subject').options[document.getElementById('subject').selectedIndex].text;
+            
+            // نمایش انیمیشن ارسال
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // شبیه‌سازی ارسال فرم
+            setTimeout(() => {
+                alert(`Thank you for your message, ${firstName}!\n\nWe have received your inquiry about "${subjectText}" and will respond to you at ${email} within 24 hours.`);
+                
+                // ریست فرم
+                contactForm.reset();
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // دکمه دریافت مسیر
+        const getDirectionsBtn = document.getElementById('getDirectionsBtn');
+        getDirectionsBtn.addEventListener('click', function() {
+            alert('Opening directions to Icepack Herat...\n\nAddress: Herat City Center, Herat, Afghanistan\n\nIn a real website, this would open Google Maps or another navigation app.');
+        });
+        
+        // FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', function() {
+                // بستن بقیه آیتم‌ها
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // باز/بسته کردن آیتم فعلی
+                item.classList.toggle('active');
+            });
+        });
+        
+        // دکمه‌های شبکه‌های اجتماعی
+        const socialLinks = document.querySelectorAll('.info-content a');
+        socialLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.querySelector('i').className.split(' ')[1].replace('fa-', '');
+                alert(`Opening Icepack Herat ${platform} page...\n\nIn a real website, this would redirect to our social media profile.`);
+            });
+        });
+    </script>
+</body>
+</html>

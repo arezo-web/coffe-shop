@@ -1,0 +1,1207 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Icepack Herat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-light: #F7F3EE;
+            --cafe-cream: #F0E6D3;
+            --cafe-medium: #D4B896;
+            --cafe-dark: #8B6B4D;
+            --cafe-accent: #A87C5E;
+            --cafe-brown: #5D4037;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --white: #FFFFFF;
+            --shadow: rgba(93, 64, 55, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--cafe-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            direction: ltr;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--cafe-brown);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* نوار منو */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cafe-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            color: var(--cafe-accent);
+            font-size: 2.2rem;
+        }
+        
+        /* منو اصلی */
+        .main-nav {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-item {
+            position: relative;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 12px 18px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 124, 94, 0.2);
+        }
+        
+        .nav-link.active {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+        
+        /* دکمه منو موبایل */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--cafe-dark);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* صفحه هدر */
+        .page-header {
+            background: linear-gradient(rgba(87, 64, 55, 0.4), rgba(87, 64, 55, 0.9)), url('009cd2dd0e1d5927f4169ff030cfb400.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .breadcrumb a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .breadcrumb span {
+            color: var(--cafe-cream);
+        }
+        
+        /* فیلترهای گالری */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 50px 0 30px;
+            padding: 0 20px;
+        }
+        
+        .gallery-filter {
+            background: var(--white);
+            border: 2px solid var(--cafe-cream);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--cafe-dark);
+        }
+        
+        .gallery-filter:hover {
+            background: var(--cafe-cream);
+            transform: translateY(-3px);
+        }
+        
+        .gallery-filter.active {
+            background: var(--cafe-accent);
+            color: white;
+            border-color: var(--cafe-accent);
+        }
+        
+        /* بخش اصلی محتوا */
+        main {
+            padding: 60px 0 100px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--cafe-accent);
+            border-radius: 2px;
+        }
+        
+        /* انیمیشن‌ها */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* گالری */
+        .gallery-container {
+            margin-bottom: 80px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            height: 280px;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(93, 64, 55, 0.2);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay h4 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* مودال لایت باکس */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox-img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+        
+        .lightbox-close:hover {
+            color: var(--cafe-medium);
+            transform: scale(1.1);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lightbox-nav:hover {
+            background: var(--cafe-accent);
+        }
+        
+        .lightbox-prev {
+            left: 20px;
+        }
+        
+        .lightbox-next {
+            right: 20px;
+        }
+        
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+        
+        /* دکمه */
+        .btn {
+            display: inline-block;
+            background-color: var(--cafe-accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--cafe-accent);
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--cafe-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(168, 124, 94, 0.3);
+        }
+        
+        /* بخش ویدیو */
+        .video-section {
+            background-color: var(--cafe-cream);
+            border-radius: 20px;
+            padding: 80px 40px;
+            text-align: center;
+            margin: 80px 0;
+        }
+        
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px var(--shadow);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* اینستاگرام */
+        .instagram-section {
+            margin-bottom: 80px;
+        }
+        
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .instagram-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 200px;
+            transition: var(--transition);
+        }
+        
+        .instagram-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .instagram-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(168, 124, 94, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .instagram-item:hover .instagram-overlay {
+            opacity: 1;
+        }
+        
+        .instagram-icon {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--cafe-brown);
+            color: var(--cafe-cream);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cafe-accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* طراحی واکنش‌گرا */
+        @media (max-width: 1200px) {
+            .main-nav {
+                gap: 2px;
+            }
+            
+            .nav-link {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-link {
+                padding: 12px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .nav-link i {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+            
+            .nav-link i {
+                display: inline-block;
+            }
+            
+            .page-header {
+                padding: 150px 0 80px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .video-section {
+                padding: 60px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .gallery-filter {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و نوار منو -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-ice-cream"></i>
+                <span>Icepack Herat</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+           <ul class="main-nav" id="mainNav">
+                <li class="nav-item"><a href="index.html" class="nav-link active"> Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link"> About</a></li>
+                <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link"> Gallery</a></li>
+                <li class="nav-item"><a href="flavors.html" class="nav-link"> Flavors</a></li>
+                <li class="nav-item"><a href="Shop.html" class="nav-link"> Shop</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link"> Blog</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"> Events</a></li>
+                <li class="nav-item"><a href="reviews.html" class="nav-link"> Reviews</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- هدر صفحه -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-on-scroll">Our Gallery</h1>
+            <p class="animate-on-scroll">Explore the world of Icepack Herat through photos of our shop, delicious creations, and happy moments.</p>
+            <div class="breadcrumb animate-on-scroll">
+                <a href="index.html">Home</a>
+                <span>&gt;</span>
+                <span>Gallery</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- فیلترهای گالری -->
+    <div class="container">
+        <div class="gallery-filters" id="galleryFilters">
+            <button class="gallery-filter active" data-filter="all">All Photos</button>
+            <button class="gallery-filter" data-filter="shop">Our Shop</button>
+            <button class="gallery-filter" data-filter="icecream">Ice Creams</button>
+            <button class="gallery-filter" data-filter="events">Events</button>
+            <button class="gallery-filter" data-filter="team">Our Team</button>
+        </div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <main class="container">
+        <!-- گالری تصاویر -->
+        <section class="gallery-container">
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- آیتم ۱ - فروشگاه -->
+                <div class="gallery-item animate-on-scroll" data-category="shop">
+                    <img src="29b5988314abc1f743a102f3456ee730.jpg" alt="Icepack Herat Shop Interior" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Our Cozy Shop</h4>
+                        <p>The welcoming interior of Icepack Herat</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۲ - بستنی -->
+                <div class="gallery-item animate-on-scroll" data-category="icecream">
+                    <img src="3d-realistic-icon-illustration-paper-coffee-cups-opened-and-closed-with-coffee-splash-vector.jpg" alt="Vanilla Ice Cream" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Vanilla Perfection</h4>
+                        <p>Our signature vanilla bean ice cream</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۳ - بستنی -->
+                <div class="gallery-item animate-on-scroll" data-category="icecream">
+                    <img src="VanIceCrm_41712-6_SNP_16x9 (1).webp" alt="Chocolate Ice Cream" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Chocolate Dream</h4>
+                        <p>Rich chocolate ice cream with chunks</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۴ - تیم -->
+                <div class="gallery-item animate-on-scroll" data-category="team">
+                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ice Cream Making" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Artisan Crafting</h4>
+                        <p>Our chefs creating delicious ice creams</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۵ - رویداد -->
+                <div class="gallery-item animate-on-scroll" data-category="events">
+                    <img src="strawberry-ice-cream-recipe-16.jpg" alt="Ice Cream Event" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Summer Festival</h4>
+                        <p>Our booth at the Herat Summer Festival</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۶ - فروشگاه -->
+                <div class="gallery-item animate-on-scroll" data-category="shop">
+                    <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Shop Exterior" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Shop Exterior</h4>
+                        <p>The charming exterior of Icepack Herat</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۷ - بستنی -->
+                <div class="gallery-item animate-on-scroll" data-category="icecream">
+                    <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Strawberry Ice Cream" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Strawberry Swirl</h4>
+                        <p>Fresh strawberry ice cream with real fruit</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۸ - رویداد -->
+                <div class="gallery-item animate-on-scroll" data-category="events">
+                    <img src="Vitamix-vegan-ice-cream-feature.jpg" alt="Birthday Party" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Birthday Celebration</h4>
+                        <p>Ice cream party for a special birthday</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۹ - تیم -->
+                <div class="gallery-item animate-on-scroll" data-category="team">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Our Team" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Meet Our Team</h4>
+                        <p>The passionate people behind Icepack Herat</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۱۰ - بستنی -->
+                <div class="gallery-item animate-on-scroll" data-category="icecream">
+                    <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Mint Chocolate Chip" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Mint Chocolate Chip</h4>
+                        <p>Refreshing mint with chocolate chips</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۱۱ - فروشگاه -->
+                <div class="gallery-item animate-on-scroll" data-category="shop">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Ice Cream Display" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Colorful Display</h4>
+                        <p>Our beautiful ice cream selection</p>
+                    </div>
+                </div>
+                
+                <!-- آیتم ۱۲ - رویداد -->
+                <div class="gallery-item animate-on-scroll" data-category="events">
+                    <img src="strawberry-ice-cream-recipe-16.jpg" alt="Community Event" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h4>Community Event</h4>
+                        <p>Serving ice cream at a local community gathering</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- مودال لایت‌باکس -->
+        <div class="lightbox-modal" id="lightboxModal">
+            <button class="lightbox-close" id="lightboxClose">&times;</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <div class="lightbox-content">
+                <img src="" alt="" class="lightbox-img" id="lightboxImg">
+                <div class="lightbox-caption" id="lightboxCaption"></div>
+            </div>
+        </div>
+
+        <!-- بخش ویدیو -->
+        <section class="video-section animate-on-scroll">
+            <h2 style="font-size: 2.2rem; margin-bottom: 20px;">Behind the Scenes</h2>
+            <p style="max-width: 700px; margin: 0 auto 40px; color: var(--text-secondary);">
+                Take a look at how we create our artisan ice creams, from selecting ingredients to the final delicious product.
+            </p>
+            
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- ویدیو تزئینی - در واقعیت لینک یوتیوب خودتان را قرار دهید -->
+                    <iframe src="https://www.youtube.com/embed/9xQq2s6MZes?rel=0&amp;controls=1&amp;showinfo=0" 
+                            title="Ice Cream Making Process" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <a href="https://www.youtube.com/channel/UCexample" target="_blank" class="btn" style="margin-right: 15px;">
+                    <i class="fab fa-youtube"></i> Subscribe on YouTube
+                </a>
+                <a href="contact.html" class="btn" style="background-color: transparent; color: var(--cafe-accent); border-color: var(--cafe-accent);">
+                    <i class="fas fa-video"></i> Request a Video
+                </a>
+            </div>
+        </section>
+
+        <!-- اینستاگرام -->
+        <section class="instagram-section animate-on-scroll">
+            <div class="section-title">
+                <h2>Follow Us on Instagram</h2>
+                <p style="max-width: 700px; margin: 20px auto 0; color: var(--text-secondary);">
+                    Join our community of ice cream lovers and see daily updates from Icepack Herat.
+                </p>
+            </div>
+            
+            <div class="instagram-grid">
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Instagram post 1" class="instagram-img">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1516043827470-d52c543c438f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Instagram post 2" class="instagram-img">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Instagram post 3" class="instagram-img">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Instagram post 4" class="instagram-img">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Instagram post 5" class="instagram-img">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="instagram-item">
+                    <img src="https://images.unsplash.com/photo-1623334044303-241021148842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Instagram post 6" class="instagram-img">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram instagram-icon"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://www.instagram.com/icepackherat" target="_blank" class="btn" style="background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D); border: none;">
+                    <i class="fab fa-instagram"></i> @icepackherat
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Icepack Herat</h3>
+                    <p>Artisan ice creams crafted with passion, using natural ingredients and unique flavors in the heart of Herat.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Social Media</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-instagram" style="margin-right: 10px;"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-facebook" style="margin-right: 10px;"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-youtube" style="margin-right: 10px;"></i> YouTube</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok" style="margin-right: 10px;"></i> TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Icepack Herat. All rights reserved. All images are for demonstration purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // منوی موبایل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // آپدیت لینک فعال
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // انیمیشن اسکرول
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // اجرا هنگام اسکرول
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // اجرا هنگام لود صفحه
+        window.addEventListener('load', animateOnScroll);
+        
+        // هدر هنگام اسکرول
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // بستن منو هنگام کلیک بیرون از آن
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = mainNav.contains(event.target);
+            const isClickOnMenuBtn = mobileMenuBtn.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnMenuBtn && window.innerWidth <= 768) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // فیلترهای گالری
+        const galleryFilters = document.querySelectorAll('.gallery-filter');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                const filterValue = this.getAttribute('data-filter');
+                
+                // حذف کلاس active از همه فیلترها
+                galleryFilters.forEach(f => f.classList.remove('active'));
+                // اضافه کردن کلاس active به فیلتر فعلی
+                this.classList.add('active');
+                
+                // نمایش آیتم‌های مرتبط
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // لایت‌باکس گالری
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        
+        let currentImageIndex = 0;
+        const galleryImages = [];
+        
+        // جمع‌آوری اطلاعات تمام تصاویر گالری
+        galleryItems.forEach((item, index) => {
+            const img = item.querySelector('.gallery-img');
+            const title = item.querySelector('h4').textContent;
+            const desc = item.querySelector('p').textContent;
+            
+            galleryImages.push({
+                src: img.src,
+                alt: img.alt,
+                title: title,
+                desc: desc
+            });
+            
+            // اضافه کردن event listener برای باز کردن لایت‌باکس
+            item.addEventListener('click', () => {
+                openLightbox(index);
+            });
+        });
+        
+        // باز کردن لایت‌باکس
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightbox();
+            lightboxModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // آپدیت لایت‌باکس
+        function updateLightbox() {
+            const image = galleryImages[currentImageIndex];
+            lightboxImg.src = image.src;
+            lightboxImg.alt = image.alt;
+            lightboxCaption.textContent = `${image.title} - ${image.desc}`;
+        }
+        
+        // بستن لایت‌باکس
+        lightboxClose.addEventListener('click', () => {
+            lightboxModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // کلیک روی پس‌زمینه برای بستن لایت‌باکس
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                lightboxModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // تصویر قبلی
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateLightbox();
+        });
+        
+        // تصویر بعدی
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            updateLightbox();
+        });
+        
+        // کلیدهای کیبورد برای ناوبری
+        document.addEventListener('keydown', (e) => {
+            if (lightboxModal.style.display === 'flex') {
+                if (e.key === 'Escape') {
+                    lightboxModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                } else if (e.key === 'ArrowLeft') {
+                    currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+                    updateLightbox();
+                } else if (e.key === 'ArrowRight') {
+                    currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+                    updateLightbox();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

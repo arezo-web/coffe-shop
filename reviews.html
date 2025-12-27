@@ -1,0 +1,1383 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - Icepack Herat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cafe-light: #F7F3EE;
+            --cafe-cream: #F0E6D3;
+            --cafe-medium: #D4B896;
+            --cafe-dark: #8B6B4D;
+            --cafe-accent: #A87C5E;
+            --cafe-brown: #5D4037;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --white: #FFFFFF;
+            --shadow: rgba(93, 64, 55, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--cafe-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--cafe-brown);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* نوار منو */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cafe-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+        
+        .logo i {
+            color: var(--cafe-accent);
+            font-size: 2.2rem;
+        }
+        
+        /* منو اصلی */
+        .main-nav {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .nav-item {
+            position: relative;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 12px 18px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 124, 94, 0.2);
+        }
+        
+        .nav-link.active {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+        
+        /* دکمه منو موبایل */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--cafe-dark);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* صفحه هدر */
+        .page-header {
+            background: linear-gradient(rgba(87, 64, 55, 0.4), rgba(87, 64, 55, 0.9)), url('009cd2dd0e1d5927f4169ff030cfb400.jpg');
+            background-repeat: no-repeat;
+           background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .breadcrumb a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .breadcrumb span {
+            color: var(--cafe-cream);
+        }
+        
+        /* آمار */
+        .stats-section {
+            background-color: var(--cafe-cream);
+            padding: 80px 0;
+            margin: 60px 0;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 30px 20px;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(93, 64, 55, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cafe-accent);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        .stat-text {
+            color: var(--cafe-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* بخش اصلی محتوا */
+        main {
+            padding: 60px 0 100px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--cafe-accent);
+            border-radius: 2px;
+        }
+        
+        /* انیمیشن‌ها */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* فیلترهای نظرات */
+        .review-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 50px 0 30px;
+        }
+        
+        .review-filter {
+            background: var(--white);
+            border: 2px solid var(--cafe-cream);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--cafe-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .review-filter:hover {
+            background: var(--cafe-cream);
+            transform: translateY(-3px);
+        }
+        
+        .review-filter.active {
+            background: var(--cafe-accent);
+            color: white;
+            border-color: var(--cafe-accent);
+        }
+        
+        /* نظرات */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .review-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(93, 64, 55, 0.15);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .review-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 20px;
+            border: 4px solid var(--cafe-cream);
+        }
+        
+        .review-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .review-info h4 {
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .review-date {
+            color: var(--cafe-medium);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .review-rating {
+            color: var(--cafe-accent);
+            font-size: 1rem;
+        }
+        
+        .review-content {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .review-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--cafe-cream);
+            padding-top: 20px;
+        }
+        
+        .review-product {
+            background-color: var(--cafe-cream);
+            color: var(--cafe-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .review-verified {
+            color: var(--cafe-accent);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* ستاره‌ها */
+        .stars {
+            display: flex;
+            gap: 3px;
+        }
+        
+        .star {
+            color: var(--cafe-cream);
+            font-size: 1.2rem;
+        }
+        
+        .star.filled {
+            color: var(--cafe-accent);
+        }
+        
+        /* فرم نظر */
+        .add-review-section {
+            background-color: var(--cafe-cream);
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 80px;
+        }
+        
+        .review-form {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--cafe-brown);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--white);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--cafe-accent);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .rating-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .rating-star {
+            font-size: 2rem;
+            color: var(--cafe-cream);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .rating-star:hover, .rating-star.active {
+            color: var(--cafe-accent);
+        }
+        
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* دکمه */
+        .btn {
+            display: inline-block;
+            background-color: var(--cafe-accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--cafe-accent);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--cafe-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(168, 124, 94, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--cafe-accent);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+        
+        /* صفحه‌بندی */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 60px 0 30px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            color: var(--cafe-dark);
+            border: 2px solid var(--cafe-cream);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .page-btn:hover {
+            background-color: var(--cafe-cream);
+        }
+        
+        .page-btn.active {
+            background-color: var(--cafe-accent);
+            color: white;
+            border-color: var(--cafe-accent);
+        }
+        
+        /* فوتر */
+        footer {
+            background-color: var(--cafe-brown);
+            color: var(--cafe-cream);
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cafe-accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--cafe-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cafe-medium);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* طراحی واکنش‌گرا */
+        @media (max-width: 1200px) {
+            .main-nav {
+                gap: 2px;
+            }
+            
+            .nav-link {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .nav-link {
+                padding: 12px 10px;
+                font-size: 0.85rem;
+            }
+            
+            .nav-link i {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .reviews-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+            
+            .nav-link i {
+                display: inline-block;
+            }
+            
+            .page-header {
+                padding: 150px 0 80px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .add-review-section {
+                padding: 40px 20px;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .review-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .review-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .review-filter {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .reviews-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر و نوار منو -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-ice-cream"></i>
+                <span>Icepack Herat</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+           <ul class="main-nav" id="mainNav">
+                <li class="nav-item"><a href="index.html" class="nav-link active"> Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link"> About</a></li>
+                <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link"> Gallery</a></li>
+                <li class="nav-item"><a href="flavors.html" class="nav-link"> Flavors</a></li>
+                <li class="nav-item"><a href="Shop.html" class="nav-link"> Shop</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link"> Blog</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link"> Events</a></li>
+                <li class="nav-item"><a href="reviews.html" class="nav-link"> Reviews</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- هدر صفحه -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-on-scroll">Customer Reviews</h1>
+            <p class="animate-on-scroll">See what our customers say about Icepack Herat. Share your own experience with us!</p>
+            <div class="breadcrumb animate-on-scroll">
+                <a href="index.html">Home</a>
+                <span>&gt;</span>
+                <span>Reviews</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- آمار -->
+    <section class="stats-section animate-on-scroll">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-text">Average Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-text">Customer Reviews</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-text">Would Recommend</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25</div>
+                    <div class="stat-text">Awards Won</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- محتوای اصلی -->
+    <main class="container">
+        <!-- فیلترهای نظرات -->
+        <div class="review-filters" id="reviewFilters">
+            <button class="review-filter active" data-filter="all">
+                <i class="fas fa-star"></i> All Reviews
+            </button>
+            <button class="review-filter" data-filter="5">
+                <i class="fas fa-star"></i> 5 Stars
+            </button>
+            <button class="review-filter" data-filter="4">
+                <i class="fas fa-star"></i> 4 Stars
+            </button>
+            <button class="review-filter" data-filter="3">
+                <i class="fas fa-star"></i> 3 Stars
+            </button>
+            <button class="review-filter" data-filter="recent">
+                <i class="fas fa-clock"></i> Most Recent
+            </button>
+        </div>
+        
+        <!-- نظرات -->
+        <section>
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+            </div>
+            
+            <div class="reviews-container" id="reviewsContainer">
+                <!-- نظر ۱ -->
+                <div class="review-card animate-on-scroll" data-rating="5">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer Avatar">
+                        </div>
+                        <div class="review-info">
+                            <h4>Mohammad Karimi</h4>
+                            <div class="review-date">July 10, 2023</div>
+                            <div class="review-rating">
+                                <div class="stars">
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "The best ice cream in Herat! I've tried almost all the flavors and each one is unique and delicious. The saffron pistachio is my absolute favorite. The staff is always friendly and the atmosphere is perfect for family outings."
+                    </div>
+                    <div class="review-footer">
+                        <div class="review-product">Saffron Pistachio Ice Cream</div>
+                        <div class="review-verified">
+                            <i class="fas fa-check-circle"></i> Verified Purchase
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نظر ۲ -->
+                <div class="review-card animate-on-scroll" data-rating="5">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer Avatar">
+                        </div>
+                        <div class="review-info">
+                            <h4>Zahra Rezaei</h4>
+                            <div class="review-date">July 5, 2023</div>
+                            <div class="review-rating">
+                                <div class="stars">
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "I attended the vegan ice cream workshop and it was amazing! I learned so much about making dairy-free ice cream. The instructor was knowledgeable and patient. Now I can make delicious vegan ice cream at home for my family. Thank you Icepack Herat!"
+                    </div>
+                    <div class="review-footer">
+                        <div class="review-product">Vegan Workshop</div>
+                        <div class="review-verified">
+                            <i class="fas fa-check-circle"></i> Verified Participant
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نظر ۳ -->
+                <div class="review-card animate-on-scroll" data-rating="4">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Customer Avatar">
+                        </div>
+                        <div class="review-info">
+                            <h4>Ali Jawadi</h4>
+                            <div class="review-date">June 28, 2023</div>
+                            <div class="review-rating">
+                                <div class="stars">
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "Great quality ice cream with unique Afghan flavors. I love the pomegranate sorbet especially. The only reason for 4 stars is that sometimes there's a long wait during peak hours. But the quality makes it worth waiting for!"
+                    </div>
+                    <div class="review-footer">
+                        <div class="review-product">Pomegranate Sorbet</div>
+                        <div class="review-verified">
+                            <i class="fas fa-check-circle"></i> Verified Purchase
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نظر ۴ -->
+                <div class="review-card animate-on-scroll" data-rating="5">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Customer Avatar">
+                        </div>
+                        <div class="review-info">
+                            <h4>Fatima Hussaini</h4>
+                            <div class="review-date">June 20, 2023</div>
+                            <div class="review-rating">
+                                <div class="stars">
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "We had my daughter's birthday party at Icepack Herat and it was perfect! The staff helped us organize everything, from decorations to ice cream cake. The kids loved making their own ice cream sundaes. Thank you for making her birthday so special!"
+                    </div>
+                    <div class="review-footer">
+                        <div class="review-product">Birthday Party Package</div>
+                        <div class="review-verified">
+                            <i class="fas fa-check-circle"></i> Verified Event
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نظر ۵ -->
+                <div class="review-card animate-on-scroll" data-rating="5">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Customer Avatar">
+                        </div>
+                        <div class="review-info">
+                            <h4>Hamid Wahidi</h4>
+                            <div class="review-date">June 15, 2023</div>
+                            <div class="review-rating">
+                                <div class="stars">
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "As someone who has traveled and tasted ice cream all over the world, I can confidently say Icepack Herat is world-class. The rosewater and cardamom flavor is something I've never tasted anywhere else. Truly authentic Afghan flavors done perfectly!"
+                    </div>
+                    <div class="review-footer">
+                        <div class="review-product">Rosewater Cardamom Ice Cream</div>
+                        <div class="review-verified">
+                            <i class="fas fa-check-circle"></i> Verified Purchase
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نظر ۶ -->
+                <div class="review-card animate-on-scroll" data-rating="4">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Customer Avatar">
+                        </div>
+                        <div class="review-info">
+                            <h4>Nargis Azizi</h4>
+                            <div class="review-date">June 10, 2023</div>
+                            <div class="review-rating">
+                                <div class="stars">
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star filled"><i class="fas fa-star"></i></span>
+                                    <span class="star"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "I love the seasonal flavors! The summer mango sorbet is refreshing and not too sweet. The shop is always clean and well-maintained. I wish they had more seating available inside during hot days, but overall a great experience."
+                    </div>
+                    <div class="review-footer">
+                        <div class="review-product">Summer Mango Sorbet</div>
+                        <div class="review-verified">
+                            <i class="fas fa-check-circle"></i> Verified Purchase
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- صفحه‌بندی -->
+            <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <span style="margin: 0 10px;">...</span>
+                <button class="page-btn">10</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+        
+        <!-- فرم اضافه کردن نظر -->
+        <section class="add-review-section animate-on-scroll">
+            <div class="section-title">
+                <h2>Share Your Experience</h2>
+                <p style="max-width: 700px; margin: 20px auto 0; color: var(--text-secondary);">
+                    We value your feedback! Tell us about your experience at Icepack Herat.
+                </p>
+            </div>
+            
+            <div class="review-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reviewName">Your Name *</label>
+                        <input type="text" id="reviewName" placeholder="Full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewEmail">Email Address *</label>
+                        <input type="email" id="reviewEmail" placeholder="your.email@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Rating *</label>
+                    <div class="rating-input" id="ratingStars">
+                        <span class="rating-star" data-value="1"><i class="fas fa-star"></i></span>
+                        <span class="rating-star" data-value="2"><i class="fas fa-star"></i></span>
+                        <span class="rating-star" data-value="3"><i class="fas fa-star"></i></span>
+                        <span class="rating-star" data-value="4"><i class="fas fa-star"></i></span>
+                        <span class="rating-star" data-value="5"><i class="fas fa-star"></i></span>
+                    </div>
+                    <input type="hidden" id="ratingValue" value="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewTitle">Review Title</label>
+                    <input type="text" id="reviewTitle" placeholder="Summarize your experience">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewText">Your Review *</label>
+                    <textarea id="reviewText" placeholder="Share details about your experience..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewProduct">What did you try? (Optional)</label>
+                    <select id="reviewProduct">
+                        <option value="" selected>Select a product or service</option>
+                        <option value="ice-cream">Ice Cream</option>
+                        <option value="sorbet">Sorbet</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="event">Event</option>
+                        <option value="catering">Catering</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-submit">
+                    <button class="btn" id="submitReviewBtn" style="padding: 15px 50px;">
+                        <i class="fas fa-paper-plane"></i> Submit Review
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Icepack Herat</h3>
+                    <p>Artisan ice creams crafted with passion, using natural ingredients and unique flavors in the heart of Herat.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Recent Reviews</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">"Best ice cream in Herat!" - Mohammad</a></li>
+                        <li><a href="#">"Perfect for birthday parties" - Fatima</a></li>
+                        <li><a href="#">"World-class flavors" - Hamid</a></li>
+                        <li><a href="#">"Refreshing summer sorbets" - Nargis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Review Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Review Guidelines</a></li>
+                        <li><a href="#">Report a Review</a></li>
+                        <li><a href="#">Business Response Policy</a></li>
+                        <li><a href="#">Review FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Herat, Afghanistan</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +93 123 456 789</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> reviews@icepackherat.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Mon-Sun: 8AM-12AM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 Icepack Herat. All rights reserved. All reviews are verified for authenticity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // منوی موبایل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // بستن منو هنگام کلیک روی لینک
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // آپدیت لینک فعال
+                navLinks.forEach(item => item.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // انیمیشن اسکرول
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // اجرا هنگام اسکرول
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // اجرا هنگام لود صفحه
+        window.addEventListener('load', animateOnScroll);
+        
+        // هدر هنگام اسکرول
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '10px 0';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // بستن منو هنگام کلیک بیرون از آن
+        document.addEventListener('click', function(event) {
+            const isClickInsideNav = mainNav.contains(event.target);
+            const isClickOnMenuBtn = mobileMenuBtn.contains(event.target);
+            
+            if (!isClickInsideNav && !isClickOnMenuBtn && window.innerWidth <= 768) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // فیلترهای نظرات
+        const reviewFilters = document.querySelectorAll('.review-filter');
+        const reviewCards = document.querySelectorAll('.review-card');
+        
+        reviewFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                const filterValue = this.getAttribute('data-filter');
+                
+                // حذف کلاس active از همه فیلترها
+                reviewFilters.forEach(f => f.classList.remove('active'));
+                // اضافه کردن کلاس active به فیلتر فعلی
+                this.classList.add('active');
+                
+                // نمایش نظرات مرتبط
+                reviewCards.forEach(card => {
+                    const cardRating = card.getAttribute('data-rating');
+                    
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else if (filterValue === 'recent') {
+                        // برای نمایش جدیدترین نظرات
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else if (cardRating === filterValue) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // سیستم ستاره‌دهی
+        const ratingStars = document.querySelectorAll('.rating-star');
+        const ratingValue = document.getElementById('ratingValue');
+        
+        ratingStars.forEach(star => {
+            star.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                ratingValue.value = value;
+                
+                // آپدیت نمایش ستاره‌ها
+                ratingStars.forEach(s => {
+                    if (s.getAttribute('data-value') <= value) {
+                        s.classList.add('active');
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    } else {
+                        s.classList.remove('active');
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const value = this.getAttribute('data-value');
+                
+                ratingStars.forEach(s => {
+                    if (s.getAttribute('data-value') <= value) {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    } else {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', function() {
+                const currentValue = ratingValue.value;
+                
+                ratingStars.forEach(s => {
+                    if (s.getAttribute('data-value') <= currentValue) {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    } else {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                    }
+                });
+            });
+        });
+        
+        // فرم اضافه کردن نظر
+        const submitReviewBtn = document.getElementById('submitReviewBtn');
+        
+        submitReviewBtn.addEventListener('click', function() {
+            const name = document.getElementById('reviewName').value;
+            const email = document.getElementById('reviewEmail').value;
+            const rating = document.getElementById('ratingValue').value;
+            const title = document.getElementById('reviewTitle').value;
+            const text = document.getElementById('reviewText').value;
+            
+            if (!name || !email || !text || rating === '0') {
+                alert('Please fill in all required fields and select a rating.');
+                return;
+            }
+            
+            if (rating === '0') {
+                alert('Please select a rating by clicking on the stars.');
+                return;
+            }
+            
+            alert(`Thank you for your review, ${name}!\n\nRating: ${rating} stars\n\nYour review has been submitted for moderation. It will appear on our website within 24-48 hours.`);
+            
+            // ریست فرم
+            document.getElementById('reviewName').value = '';
+            document.getElementById('reviewEmail').value = '';
+            document.getElementById('ratingValue').value = '0';
+            document.getElementById('reviewTitle').value = '';
+            document.getElementById('reviewText').value = '';
+            document.getElementById('reviewProduct').value = '';
+            
+            // ریست ستاره‌ها
+            ratingStars.forEach(star => {
+                star.classList.remove('active');
+                star.innerHTML = '<i class="fas fa-star"></i>';
+            });
+        });
+        
+        // صفحه‌بندی
+        const pageButtons = document.querySelectorAll('.page-btn:not(.fa-chevron-right)');
+        pageButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                pageButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                alert(`Loading page ${this.textContent}...\nIn a real website, this would load more reviews.`);
+            });
+        });
+    </script>
+</body>
+</html>
